@@ -72,19 +72,21 @@ pip install ziglang   # или установите zig из ziglang.org
 
 ```bash
 npm install jsdom
-node tools/smoke-test.js   # 49 проверок: загрузка ОС, все приложения, окна, Пуск, панели
+node tools/smoke-test.js   # 96 проверок: загрузка ОС, все 33 приложения, окна, игры, панели
 ```
 
 ## 📁 Структура
 
 ```
-├── index.html            точка входа ОС
+├── index.html            точка входа ОС (33 приложения)
 ├── css/                  темы, стекломорфизм, окна, приложения
 ├── js/
-│   ├── registry.js       ядро: настройки, звук, утилиты
+│   ├── registry.js       ядро: настройки, звук, доступность
+│   ├── widgets.js · screensaver.js · contextmenu.js
 │   ├── windowmanager.js  оконный менеджер (drag, snap, resize)
 │   ├── taskbar.js · startmenu.js · desktop.js · panels.js
-│   └── apps/             14 приложений
+│   ├── data/             цитаты, формулы (данные)
+│   └── apps/             33 приложения
 ├── assets/               обои и SVG-иконки (сгенерированы)
 ├── main.c                нативный лаунчер с встроенным webroot
 ├── tools/embed_webroot.py  генератор main.c из веб-файлов
@@ -95,7 +97,7 @@ node tools/smoke-test.js   # 49 проверок: загрузка ОС, все 
 
 <div align="center">
 
-Сделано с ❤️ · **dimasik1325** · 2026
+Сделано с ❤️ · **dimasik1325** · 2026 · v12.1.0 — 33 приложения, 96 тестов
 
 *Windows — товарный знак Microsoft. Это независимый фан-концепт.*
 

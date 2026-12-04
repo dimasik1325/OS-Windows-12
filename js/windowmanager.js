@@ -73,6 +73,12 @@ Win12.WM = {
       minimized: false, maximized: false, snapped: null,
       rect: null,
       setTitle: (s) => { w._title.textContent = s; },
+      close: () => this.close(id),
+      minimize: () => this.minimize(id),
+      restore: () => this.restore(w),
+      toggleMax: () => this.toggleMax(id),
+      snap: (zone) => this.snap(w, zone),
+      focus: () => this.focus(id),
     };
     const dw = Math.min(app.w || 760, W - 24);
     const dh = Math.min(app.h || 500, H - 24);
@@ -102,7 +108,7 @@ Win12.WM = {
     this.focus(id);
     Win12.sounds.open();
     try { app.mount(w.body, w, arg); } catch (err) {
-      console.error('mount ' + appId, err);
+      console.error('mount ' + w.appId, err);
       w.body.append(Win12.h('div', { style: { padding: '30px', color: 'var(--text-dim)' } },
         'Не удалось запустить приложение: ' + err.message));
     }

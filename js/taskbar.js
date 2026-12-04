@@ -21,6 +21,16 @@ Win12.Taskbar = {
   render() {
     const c = Win12.el('tb-center');
     c.innerHTML = '';
+    /* убрать старый трей, чтобы не дублировался при перерисовке */
+    const oldTray = this.el.querySelector('.tb-tray');
+    if (oldTray) oldTray.remove();
+
+    /* Виджеты */
+    const widgetsBtn = Win12.h('button', {
+      class: 'tb-btn', title: 'Виджеты',
+      html: `<img src="assets/icons/widgets.svg" alt="" draggable="false">`,
+      onclick: () => Win12.Panels.toggle('widgets'),
+    });
 
     /* Пуск */
     const start = Win12.h('button', {
@@ -43,7 +53,7 @@ Win12.Taskbar = {
       onclick: () => Win12.Desktop.toggleTaskview(),
     });
 
-    c.append(start, search, tv);
+    c.append(widgetsBtn, start, search, tv);
 
     /* закреплённые + запущенные */
     const running = new Set([...Win12.WM.wins.values()].map((w) => w.appId));
@@ -140,6 +150,10 @@ Win12.Taskbar = {
 
   update() {
     if (!this.buttons) return;
+    /* если запущено приложение, которого нет на панель — перерисовать */
+    for (const w of Win12.WM.wins.values()) {
+      if (!this.buttons.has(w.appId) && Win12.apps[w.appId]) { this.render(); return; }
+    }
     const activeApp = (() => {
       const w = Win12.WM.activeId && Win12.WM.wins.get(Win12.WM.activeId);
       return w && !w.minimized ? w.appId : null;

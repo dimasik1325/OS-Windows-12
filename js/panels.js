@@ -18,23 +18,23 @@ Win12.Panels = {
   },
 
   toggle(which) {
-    const qp = Win12.el('quick-panel'), nc = Win12.el('notif-center');
-    if (which === 'quick') {
-      nc.classList.remove('open');
-      qp.classList.toggle('open');
-      if (qp.classList.contains('open')) this._unread = 0, this.updateBadge();
-    } else {
-      qp.classList.remove('open');
+    const qp = Win12.el('quick-panel'), nc = Win12.el('notif-center'), wg = Win12.el('widgets');
+    qp.classList.remove('open'); nc.classList.remove('open'); wg.classList.remove('open');
+    if (which === 'quick') qp.classList.toggle('open');
+    else if (which === 'widgets') wg.classList.toggle('open');
+    else if (which === 'notif') {
       nc.classList.toggle('open');
       if (nc.classList.contains('open')) {
         this._unread = 0; this.updateBadge(); this.renderNotif();
       }
     }
+    if (qp.classList.contains('open')) { this._unread = 0; this.updateBadge(); }
   },
 
   closeAll() {
     Win12.el('quick-panel').classList.remove('open');
     Win12.el('notif-center').classList.remove('open');
+    Win12.el('widgets').classList.remove('open');
   },
 
   updateBadge() { Win12.Taskbar.setBadge(this._unread); },

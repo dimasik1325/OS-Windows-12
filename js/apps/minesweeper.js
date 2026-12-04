@@ -136,7 +136,12 @@ Win12.apps.minesweeper = {
       Win12.h('div', { class: 'ms-diff' },
         Object.keys(DIFF).map((d) => Win12.h('button', {
           class: d === diff ? 'active' : '',
-          onclick: () => { diff = d; body.querySelectorAll('.ms-diff button').forEach((b) => b.classList.remove('active')); event.currentTarget.classList.add('active'); reset(); },
+          onclick: (e) => {
+            diff = d;
+            body.querySelectorAll('.ms-diff button').forEach((b) => b.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            reset();
+          },
         }, d))
       ),
       board,

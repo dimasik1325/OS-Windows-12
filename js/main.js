@@ -8,6 +8,7 @@
   function init() {
     /* применяем сохранённые настройки */
     Win12.applyAll();
+    Win12.applyAccessibility();
 
     /* аватар и имя пользователя */
     const av = Win12.el('ls-avatar');
@@ -22,9 +23,14 @@
     Win12.Desktop.init();
     Win12.Taskbar.init();
     Win12.Start.init();
+    Win12.Widgets.init();
     Win12.Panels.init();
+    Win12.Screensaver.init();
     Win12.WM.init();
     Win12.Lock.init();
+
+    /* часы виджетов */
+    setInterval(() => Win12.Widgets.tick(), 1000);
 
     /* ребут-флаг: при перезагрузке пропускаем локскрин */
     let rebooting = false;

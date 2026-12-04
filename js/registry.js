@@ -5,8 +5,8 @@
 'use strict';
 
 window.Win12 = {
-  version: '12.0.1',
-  build: '26100.1',
+  version: '12.1.0',
+  build: '26100.2',
   apps: {},        // реестр приложений
   order: [],       // порядок в «Пуске»
   booted: false,   // рабочий стол активен
@@ -25,6 +25,7 @@ window.Win12 = {
     for (const [k, v] of Object.entries(props || {})) {
       if (v == null || v === false) continue;
       if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v; /* ВАЖНО: innerHTML, не атрибут */
       else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
       else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
       else if (k === 'dataset') Object.assign(el.dataset, v);
@@ -127,5 +128,25 @@ Win12.settings = Object.assign({
   icons: {},          // позиции значков рабочего стола {appId:{x,y}}
   city: 'Ижевск',
   username: 'Дима',
+  tbAlign: 'center',  // выравнивание панели задач
+  solid: false,       // меньше прозрачности
+  contrast: false,    // повышенный контраст
+  bigtext: false,     // крупный текст
+  screensaver: true,  // заставка при простое
+  events: {},         // календарь {'YYYY-MM-DD': ['...']}
+  notes: [],          // заметки
+  contacts: [],       // контакты
+  fs: null,           // пользовательская часть виртуальной ФС
+  best: {},           // рекорды игр {snake, g2048, fifteen, mines}
 }, (() => { try { return JSON.parse(localStorage.getItem('win12.settings') || '{}'); } catch (e) { return {}; } })());
 Win12.saveSettings();
+
+/* ---------- специальные возможности / панель задач ---------- */
+Win12.applyAccessibility = function () {
+  const b = document.body;
+  b.classList.toggle('solid', !!this.settings.solid);
+  b.classList.toggle('contrast', !!this.settings.contrast);
+  b.classList.toggle('bigtext', !!this.settings.bigtext);
+  const tb = this.el('taskbar');
+  if (tb) tb.classList.toggle('tb-left', this.settings.tbAlign === 'left');
+};

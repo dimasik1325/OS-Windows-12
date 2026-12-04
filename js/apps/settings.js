@@ -15,7 +15,9 @@ Win12.apps.settings = {
   mount(body, win) {
     const PAGES = [
       { id: 'person',  ico: '🎨', name: 'Персонализация' },
+      { id: 'taskbar', ico: '📌', name: 'Панель задач' },
       { id: 'system',  ico: '💻', name: 'Система' },
+      { id: 'access',  ico: '♿', name: 'Спец. возможности' },
       { id: 'sound',   ico: '🔊', name: 'Звук' },
       { id: 'network', ico: '🌐', name: 'Сеть' },
       { id: 'account', ico: '👤', name: 'Учётная запись' },
@@ -71,10 +73,10 @@ Win12.apps.settings = {
               Win12.h('button', {
                 class: 'st-wall' + (s.wallpaper === w ? ' active' : ''),
                 style: { backgroundImage: `url("${w}")` },
-                onclick: () => {
+                onclick: (e) => {
                   s.wallpaper = w; Win12.applyWallpaper(); Win12.saveSettings();
                   page.querySelectorAll('.st-wall').forEach((x) => x.classList.remove('active'));
-                  event.currentTarget.classList.add('active');
+                  e.currentTarget.classList.add('active');
                 },
               })
             )
@@ -87,10 +89,10 @@ Win12.apps.settings = {
               Win12.h('button', {
                 class: 'st-color' + (s.accent === c ? ' active' : ''),
                 style: { background: c },
-                onclick: () => {
+                onclick: (e) => {
                   s.accent = c; Win12.applyAccent(); Win12.saveSettings();
                   page.querySelectorAll('.st-color').forEach((x) => x.classList.remove('active'));
-                  event.currentTarget.classList.add('active');
+                  e.currentTarget.classList.add('active');
                 },
               })
             )
@@ -109,6 +111,66 @@ Win12.apps.settings = {
         ));
 
         page.append(card('🌙', 'Ночной свет', 'Тёплый оттенок экрана',
+          Win12.h('button', {
+            class: 'toggle' + (s.nightlight ? ' on' : ''),
+            onclick: (e) => {
+              s.nightlight = !s.nightlight;
+              Win12.el('nightlight').style.display = s.nightlight ? 'block' : 'none';
+              Win12.saveSettings(); e.currentTarget.classList.toggle('on', s.nightlight);
+            },
+          })
+        ));
+      }
+
+      if (id === 'taskbar') {
+        page.append(Win12.h('h2', {}, 'Панель задач'));
+        page.append(card('🎯', 'Выравнивание', 'Где находится центр панели задач',
+          Win12.h('div', { class: 'st-row' },
+            Win12.h('button', {
+              class: 'st-btn ghost' + (s.tbAlign !== 'left' ? ' active-seg' : ''),
+              onclick: () => { s.tbAlign = 'center'; Win12.applyAccessibility(); Win12.saveSettings(); show('taskbar'); },
+            }, 'По центру'),
+            Win12.h('button', {
+              class: 'st-btn ghost' + (s.tbAlign === 'left' ? ' active-seg' : ''),
+              onclick: () => { s.tbAlign = 'left'; Win12.applyAccessibility(); Win12.saveSettings(); show('taskbar'); },
+            }, 'Слева')
+          )
+        ));
+        page.append(card('🪟', 'Значки на панели задач', 'Всегда показывать индикаторы запущенных приложений',
+          Win12.h('span', { style: { color: 'var(--text-faint)', fontSize: '12px' } }, 'Включено')
+        ));
+        page.append(card('🕘', 'Часы и календарь', 'Клик по часам открывает уведомления',
+          Win12.h('span', { style: { color: 'var(--text-faint)', fontSize: '12px' } }, 'Включено')
+        ));
+      }
+
+      if (id === 'access') {
+        page.append(Win12.h('h2', {}, 'Специальные возможности'));
+        page.append(card('🧊', 'Меньше прозрачности', 'Плотные панели вместо «стекла»',
+          Win12.h('button', {
+            class: 'toggle' + (s.solid ? ' on' : ''),
+            onclick: (e) => { s.solid = !s.solid; Win12.applyAccessibility(); Win12.saveSettings(); e.currentTarget.classList.toggle('on', s.solid); },
+          })
+        ));
+        page.append(card('🔘', 'Повышенный контраст', 'Более явные рамки и текст',
+          Win12.h('button', {
+            class: 'toggle' + (s.contrast ? ' on' : ''),
+            onclick: (e) => { s.contrast = !s.contrast; Win12.applyAccessibility(); Win12.saveSettings(); e.currentTarget.classList.toggle('on', s.contrast); },
+          })
+        ));
+        page.append(card('🔠', 'Крупный текст', 'Увеличить масштаб интерфейса на 15%',
+          Win12.h('button', {
+            class: 'toggle' + (s.bigtext ? ' on' : ''),
+            onclick: (e) => { s.bigtext = !s.bigtext; Win12.applyAccessibility(); Win12.saveSettings(); e.currentTarget.classList.toggle('on', s.bigtext); },
+          })
+        ));
+        page.append(card('✨', 'Заставка', 'Плавающие логотипы при простое (2,5 мин)',
+          Win12.h('button', {
+            class: 'toggle' + (s.screensaver ? ' on' : ''),
+            onclick: (e) => { s.screensaver = !s.screensaver; Win12.saveSettings(); e.currentTarget.classList.toggle('on', s.screensaver); },
+          })
+        ));
+        page.append(card('🌗', 'Ночной свет', 'Тёплый оттенок экрана',
           Win12.h('button', {
             class: 'toggle' + (s.nightlight ? ' on' : ''),
             onclick: (e) => {
@@ -139,6 +201,47 @@ Win12.apps.settings = {
               Win12.toast('settings', 'Сброс', 'Настройки будут сброшены после перезагрузки.');
             },
           }, 'Сбросить')
+        ));
+        page.append(card('📦', 'Резервная копия', 'Экспорт и импорт всех настроек (JSON)',
+          Win12.h('div', { style: { display: 'flex', gap: '8px' } },
+            Win12.h('button', {
+              class: 'st-btn ghost',
+              onclick: () => {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([JSON.stringify(Win12.settings, null, 2)], { type: 'application/json' }));
+                a.download = 'win12-backup.json';
+                a.click();
+                Win12.toast('settings', 'Экспорт', 'Резервная копия сохранена в загрузки.');
+              },
+            }, '⬇ Экспорт'),
+            Win12.h('button', {
+              class: 'st-btn ghost',
+              onclick: () => {
+                const inp = document.createElement('input');
+                inp.type = 'file';
+                inp.accept = '.json';
+                inp.onchange = () => {
+                  const file = inp.files[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    try {
+                      const data = JSON.parse(reader.result);
+                      Object.assign(Win12.settings, data);
+                      Win12.saveSettings();
+                      Win12.applyAll();
+                      Win12.applyAccessibility();
+                      Win12.toast('settings', 'Импорт', 'Настройки восстановлены!');
+                    } catch (e) {
+                      Win12.toast('settings', 'Импорт', 'Файл повреждён или это не копия Windows 12.');
+                    }
+                  };
+                  reader.readAsText(file);
+                };
+                inp.click();
+              },
+            }, '⬆ Импорт')
+          )
         ));
       }
 
@@ -224,8 +327,8 @@ Win12.apps.settings = {
         page.append(card('⬆️', 'Центр обновления', 'Проверить наличие обновлений',
           Win12.h('button', {
             class: 'st-btn',
-            onclick: () => {
-              const b = event.currentTarget;
+            onclick: (e) => {
+              const b = e.currentTarget;
               b.textContent = 'Проверка…'; b.disabled = true;
               setTimeout(() => { b.textContent = 'У вас последняя версия ✨'; }, 1600);
             },

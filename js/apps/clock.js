@@ -149,5 +149,8 @@ Win12.apps.clock = {
     body.append(Win12.h('div', { class: 'clock-app' }, tabs, page));
   },
 
-  unmount(win) { /* интервалы очищаются при смене вкладок; окно одно */ },
+  unmount(win) {
+    /* остановить интервалы/анимации при закрытии окна */
+    cleanups.forEach((c) => c()); cleanups.length = 0;
+  },
 };

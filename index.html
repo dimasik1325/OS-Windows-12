@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/desktop.css">
   <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/apps2.css">
 </head>
 <body>
 
@@ -56,16 +57,16 @@
   <!-- Пуск -->
   <div id="start-menu"></div>
 
-  <!-- Быстрые настройки -->
+  <!-- Панели -->
+  <div id="widgets" class="side-panel left"></div>
   <div id="quick-panel" class="side-panel"></div>
-
-  <!-- Центр уведомлений -->
   <div id="notif-center" class="side-panel"></div>
 
   <!-- Прочее -->
   <div id="snap-preview"></div>
   <div id="toasts"></div>
   <div id="nightlight"></div>
+  <div id="screensaver"></div>
   <div id="shutdown">
     <div class="sd-msg" id="sd-msg">Завершение работы…</div>
     <div class="sd-power">⏻&nbsp; Нажмите в любом месте, чтобы включить</div>
@@ -73,11 +74,15 @@
 
   <!-- Ядро -->
   <script src="js/registry.js" defer></script>
+  <script src="js/data/quotes.js" defer></script>
+  <script src="js/data/formulas.js" defer></script>
   <script src="js/boot.js" defer></script>
   <script src="js/lockscreen.js" defer></script>
   <script src="js/windowmanager.js" defer></script>
   <script src="js/taskbar.js" defer></script>
   <script src="js/panels.js" defer></script>
+  <script src="js/widgets.js" defer></script>
+  <script src="js/screensaver.js" defer></script>
   <script src="js/contextmenu.js" defer></script>
   <script src="js/desktop.js" defer></script>
   <script src="js/startmenu.js" defer></script>
@@ -93,10 +98,29 @@
   <script src="js/apps/music.js" defer></script>
   <script src="js/apps/store.js" defer></script>
   <script src="js/apps/minesweeper.js" defer></script>
+  <script src="js/apps/tetris.js" defer></script>
+  <script src="js/apps/snake.js" defer></script>
+  <script src="js/apps/g2048.js" defer></script>
+  <script src="js/apps/fifteen.js" defer></script>
   <script src="js/apps/paint.js" defer></script>
+  <script src="js/apps/code.js" defer></script>
   <script src="js/apps/clock.js" defer></script>
+  <script src="js/apps/calendar.js" defer></script>
+  <script src="js/apps/notes.js" defer></script>
+  <script src="js/apps/contacts.js" defer></script>
+  <script src="js/apps/pomodoro.js" defer></script>
+  <script src="js/apps/taskmgr.js" defer></script>
+  <script src="js/apps/piano.js" defer></script>
+  <script src="js/apps/ambient.js" defer></script>
+  <script src="js/apps/toolbox.js" defer></script>
+  <script src="js/apps/sudoku.js" defer></script>
+  <script src="js/apps/seabattle.js" defer></script>
+  <script src="js/apps/memory.js" defer></script>
+  <script src="js/apps/typing.js" defer></script>
+  <script src="js/apps/cheat.js" defer></script>
   <script src="js/apps/weather.js" defer></script>
   <script src="js/apps/about.js" defer></script>
+  <script src="js/apps/help.js" defer></script>
   <script src="js/apps.js" defer></script>
 
   <!-- Точка входа -->

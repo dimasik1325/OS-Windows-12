@@ -17,6 +17,7 @@ Win12.Boot = {
   start() {
     const status = Win12.el('boot-status');
     const tip = Win12.el('boot-tip');
+    Win12._bootTime = Date.now();
     let ti = Math.floor(Math.random() * this.tips.length);
     tip.textContent = this.tips[ti];
     this._tipTimer = setInterval(() => {
@@ -48,9 +49,9 @@ Win12.Boot = {
     Win12.booted = true;
     Win12.sounds.startup();
     setTimeout(() => {
-      Win12.toast('about',
+      Win12.Panels.notify('about',
         `С возвращением, ${Win12.settings.username}!`,
-        'Windows 12 Concept готова к работе. ПКМ по рабочему столу — контекстное меню.',
+        'Windows 12 готова к работе. ПКМ по рабочему столу — контекстное меню.',
         { onclick: () => Win12.WM.open('about') }
       );
     }, 900);
