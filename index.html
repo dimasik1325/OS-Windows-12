@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 12 Concept</title>
+  <link rel="icon" href="assets/icons/winlogo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+
+  <!-- Экран загрузки -->
+  <div id="boot">
+    <img class="win-logo-lg" src="assets/icons/winlogo.svg" alt="Windows 12">
+    <div class="boot-spinner"></div>
+    <div class="boot-status" id="boot-status">Подготовка устройств</div>
+    <div class="boot-tip" id="boot-tip"></div>
+  </div>
+
+  <!-- Локскрин -->
+  <div id="lockscreen">
+    <div class="ls-clock">
+      <div class="ls-time" id="ls-time">12:00</div>
+      <div class="ls-date" id="ls-date">Четверг, 1 января</div>
+    </div>
+    <div class="ls-auth">
+      <div class="ls-avatar" id="ls-avatar">Д</div>
+      <div class="ls-name" id="ls-name">Дима</div>
+      <form class="ls-form" id="ls-form">
+        <input type="password" id="ls-pin" placeholder="ПИН-код (любой)" autocomplete="off" inputmode="numeric">
+        <button type="submit" title="Войти">→</button>
+      </form>
+      <div class="ls-tip">Это концепт — подойдёт любой ПИН-код 😉</div>
+    </div>
+    <div class="ls-hint">Нажмите в любом месте, чтобы войти</div>
+  </div>
+
+  <!-- Рабочий стол -->
+  <div id="desktop">
+    <div id="wallpaper"></div>
+    <div id="icon-layer"></div>
+    <div id="marquee"></div>
+  </div>
+
+  <!-- Окна -->
+  <div id="windows-layer"></div>
+
+  <!-- Представление задач -->
+  <div id="taskview"><div class="tv-grid"></div></div>
+
+  <!-- Панель задач -->
+  <div id="taskbar"><div id="tb-center" style="display:flex;align-items:center;gap:4px"></div></div>
+
+  <!-- Пуск -->
+  <div id="start-menu"></div>
+
+  <!-- Быстрые настройки -->
+  <div id="quick-panel" class="side-panel"></div>
+
+  <!-- Центр уведомлений -->
+  <div id="notif-center" class="side-panel"></div>
+
+  <!-- Прочее -->
+  <div id="snap-preview"></div>
+  <div id="toasts"></div>
+  <div id="nightlight"></div>
+  <div id="shutdown">
+    <div class="sd-msg" id="sd-msg">Завершение работы…</div>
+    <div class="sd-power">⏻&nbsp; Нажмите в любом месте, чтобы включить</div>
+  </div>
+
+  <!-- Ядро -->
+  <script src="js/registry.js" defer></script>
+  <script src="js/boot.js" defer></script>
+  <script src="js/lockscreen.js" defer></script>
+  <script src="js/windowmanager.js" defer></script>
+  <script src="js/taskbar.js" defer></script>
+  <script src="js/panels.js" defer></script>
+  <script src="js/contextmenu.js" defer></script>
+  <script src="js/desktop.js" defer></script>
+  <script src="js/startmenu.js" defer></script>
+
+  <!-- Приложения -->
+  <script src="js/apps/explorer.js" defer></script>
+  <script src="js/apps/browser.js" defer></script>
+  <script src="js/apps/settings.js" defer></script>
+  <script src="js/apps/notepad.js" defer></script>
+  <script src="js/apps/calc.js" defer></script>
+  <script src="js/apps/terminal.js" defer></script>
+  <script src="js/apps/photos.js" defer></script>
+  <script src="js/apps/music.js" defer></script>
+  <script src="js/apps/store.js" defer></script>
+  <script src="js/apps/minesweeper.js" defer></script>
+  <script src="js/apps/paint.js" defer></script>
+  <script src="js/apps/clock.js" defer></script>
+  <script src="js/apps/weather.js" defer></script>
+  <script src="js/apps/about.js" defer></script>
+  <script src="js/apps.js" defer></script>
+
+  <!-- Точка входа -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

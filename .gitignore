@@ -1,0 +1,11 @@
+# сборочные артефакты
+build/
+node_modules/
+package.json
+package-lock.json
+__pycache__/
+*.o
+*.obj
+main.obj
+zig-cache/
+.zig-cache/
