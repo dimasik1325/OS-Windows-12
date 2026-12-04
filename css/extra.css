@@ -1,0 +1,823 @@
+/* ============================================================
+   WINDOWS 12 — EXTRA.CSS
+   Дополнительные стили: новые приложения, игры,
+   системные инструменты, диалоги, анимации, темы.
+   ============================================================ */
+
+/* ---------- Календарь (приложение) ---------- */
+#calAppGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 13px;
+}
+#calAppGrid .dow {
+  color: var(--text2);
+  font-weight: 600;
+  padding: 8px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+#calAppGrid .day {
+  padding: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+#calAppGrid .day:hover {
+  background: var(--hover);
+  border-color: var(--border);
+}
+#calAppGrid .day.today {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+#calAppGrid .day.other {
+  color: var(--text2);
+  opacity: 0.45;
+}
+
+/* ---------- Контакты ---------- */
+.contacts-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--win-bg2);
+  cursor: pointer;
+}
+.contact-card:hover {
+  background: var(--hover);
+}
+.contact-card .nm {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.contact-card .dt {
+  font-size: 12.5px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+/* ---------- Заметки ---------- */
+.note-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  background: var(--win-bg2);
+  cursor: pointer;
+}
+.note-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.note-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.note-card p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.note-card .dt {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ---------- Задачи ---------- */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: var(--win-bg2);
+  cursor: pointer;
+}
+.todo-item:hover {
+  background: var(--hover);
+}
+.todo-item .chk {
+  font-size: 20px;
+}
+.todo-item .txt {
+  flex: 1;
+  font-size: 14px;
+}
+.todo-item.done .txt {
+  text-decoration: line-through;
+  color: var(--text2);
+}
+.todo-item .del {
+  color: var(--text3);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.todo-item .del:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ---------- Словарь ---------- */
+.dict-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.dict-item .w {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.dict-item .d {
+  font-size: 13.5px;
+  color: var(--text2);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* ---------- Переводчик ---------- */
+.tr-box {
+  width: 100%;
+  min-height: 90px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--hover);
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  color: var(--text);
+}
+.tr-arrow {
+  text-align: center;
+  font-size: 22px;
+  margin: 10px 0;
+  color: var(--accent);
+}
+
+/* ---------- Конвертер ---------- */
+.conv-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.conv-row input[type="number"] {
+  width: 110px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  font-size: 14px;
+  color: var(--text);
+}
+.conv-row select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  font-size: 13.5px;
+  color: var(--text);
+}
+.conv-out {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  font-size: 18px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ---------- Генератор паролей ---------- */
+.pg-out {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  word-break: break-all;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pg-opts {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.pg-opts label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.pg-opts input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Помидор ---------- */
+.pom-time {
+  font-size: 64px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.pom-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pom-ring {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 8px solid var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 200;
+}
+
+/* ---------- Будильник ---------- */
+.alarm-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--win-bg2);
+}
+.alarm-row .time {
+  font-size: 26px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.alarm-row .label {
+  font-size: 12.5px;
+  color: var(--text2);
+}
+
+/* ---------- Новости ---------- */
+.news-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  background: var(--win-bg2);
+  cursor: pointer;
+}
+.news-item:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.news-item .ic {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+.news-item h4 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.news-item p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.news-item .tm {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 6px;
+}
+
+/* ---------- Шашки ---------- */
+#chkBoard {
+  display: grid;
+  grid-template-columns: repeat(8, 52px);
+  gap: 0;
+  border: 4px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+#chkBoard button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 0;
+}
+#chkBoard button.light {
+  background: #f0d9b5;
+}
+#chkBoard button.dark {
+  background: #b58863;
+}
+#chkBoard button.sel {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* ---------- Морской бой ---------- */
+#bsBoard {
+  display: grid;
+  grid-template-columns: repeat(10, 38px);
+  gap: 2px;
+  background: var(--hover);
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+#bsBoard button {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--win-bg2);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+#bsBoard button:hover {
+  background: var(--active);
+}
+#bsBoard button.hit {
+  background: #f8d7da;
+}
+#bsBoard button.miss {
+  background: var(--hover);
+}
+
+/* ---------- Flappy / Breakout / Pong ---------- */
+#flCanvas,
+#brCanvas,
+#pgCanvas {
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 100%;
+}
+.game-hud {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+.game-hud b {
+  color: var(--accent);
+}
+
+/* ---------- Службы ---------- */
+.svc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.svc-row:hover {
+  background: var(--hover);
+}
+.svc-row .ic {
+  font-size: 26px;
+}
+.svc-row .nm {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.svc-row .st {
+  font-size: 12px;
+  color: var(--text2);
+}
+.svc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.svc-dot.on {
+  background: var(--success);
+}
+.svc-dot.off {
+  background: var(--text3);
+}
+
+/* ---------- Брандмауэр / Антивирус ---------- */
+.shield-hero {
+  text-align: center;
+  padding: 24px;
+}
+.shield-hero .ic {
+  font-size: 56px;
+}
+.shield-hero h3 {
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
+.shield-hero p {
+  font-size: 13px;
+  color: var(--text2);
+}
+.rule-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.rule-row:hover {
+  background: var(--hover);
+}
+.rule-row .ic {
+  font-size: 24px;
+}
+.rule-row .nm {
+  flex: 1;
+  font-size: 13.5px;
+}
+.rule-row .dir {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* ---------- Дефрагментатор / Резерв / Очистка ---------- */
+.disk-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--win-bg2);
+}
+.disk-card .ic {
+  font-size: 30px;
+}
+.disk-card .nm {
+  font-size: 14px;
+  font-weight: 600;
+}
+.disk-card .sz {
+  font-size: 12.5px;
+  color: var(--text2);
+}
+.disk-card .tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.progress-bar {
+  height: 10px;
+  background: var(--hover);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.progress-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+  transition: width 0.4s;
+}
+
+/* ---------- Планировщик / Журнал / Производительность ---------- */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.task-row:hover {
+  background: var(--hover);
+}
+.task-row .ic {
+  font-size: 24px;
+}
+.task-row .nm {
+  flex: 1;
+  font-size: 13.5px;
+}
+.task-row .tm {
+  font-size: 12px;
+  color: var(--text2);
+}
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.event-row .ic {
+  font-size: 20px;
+}
+.event-row .nm {
+  flex: 1;
+  font-size: 13.5px;
+}
+.event-row .tm {
+  font-size: 12px;
+  color: var(--text2);
+}
+.perf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.perf-card {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.perf-card .lb {
+  font-size: 11px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.perf-card .vl {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ---------- Активация ---------- */
+.act-hero {
+  text-align: center;
+  padding: 30px 20px;
+}
+.act-hero .ic {
+  font-size: 56px;
+}
+.act-hero h3 {
+  font-size: 18px;
+  margin: 10px 0 6px;
+}
+.act-hero p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ---------- Утилиты ---------- */
+.util-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+.util-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--win-bg2);
+}
+.util-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.util-card .ic {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.util-card h4 {
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.util-card p {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* ---------- Диалоги ---------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 8600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.dialog-overlay.open {
+  display: flex;
+}
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  animation: winIn 0.2s;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.dialog-body {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--hover);
+}
+
+/* ---------- Анимации ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.anim-fade {
+  animation: fadeIn 0.4s;
+}
+.anim-up {
+  animation: slideUp 0.4s;
+}
+.anim-left {
+  animation: slideLeft 0.4s;
+}
+.anim-right {
+  animation: slideRight 0.4s;
+}
+.anim-bounce {
+  animation: bounce 1s infinite;
+}
+.anim-float {
+  animation: floaty 3s ease infinite;
+}
+
+/* ---------- Темы: акценты ---------- */
+body[data-accent="blue"] {
+  --accent: #0067c0;
+  --accent2: #4cc2ff;
+}
+body[data-accent="purple"] {
+  --accent: #5b5fc7;
+  --accent2: #8764b8;
+}
+body[data-accent="violet"] {
+  --accent: #8764b8;
+  --accent2: #b4a0ff;
+}
+body[data-accent="red"] {
+  --accent: #d13438;
+  --accent2: #ff6b6b;
+}
+body[data-accent="orange"] {
+  --accent: #ca5010;
+  --accent2: #ffb900;
+}
+body[data-accent="green"] {
+  --accent: #107c10;
+  --accent2: #6abe30;
+}
+body[data-accent="teal"] {
+  --accent: #038387;
+  --accent2: #4cc2ff;
+}
+body[data-accent="pink"] {
+  --accent: #e74856;
+  --accent2: #ff8fa3;
+}
+body[data-accent="sky"] {
+  --accent: #0078d4;
+  --accent2: #00adef;
+}
+body[data-accent="gold"] {
+  --accent: #ffb900;
+  --accent2: #ffd659;
+}
+
+/* ---------- Утилиты отображения ---------- */
+.hidden {
+  display: none;
+}
+.text-center {
+  text-align: center;
+}
+.text-muted {
+  color: var(--text2);
+}
+.text-small {
+  font-size: 12px;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mb-12 {
+  margin-bottom: 12px;
+}
+.mb-16 {
+  margin-bottom: 16px;
+}
+.flex {
+  display: flex;
+}
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-12 {
+  gap: 12px;
+}

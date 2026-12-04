@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows 12 — OS</title>
+<meta name="description" content="Windows 12 Web Edition — полноценная операционная система в браузере. 30+ приложений, игры, Copilot, терминал.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230067c0'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white'>⊞</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extra.css">
+<link rel="stylesheet" href="css/final.css">
+</head>
+<body>
+
+<!-- ===== BIOS / BOOT ===== -->
+<div id="bios">
+  <div class="bios-inner">
+    <div class="bios-logo">🪟 Windows 12</div>
+    <div class="bios-line">WinCore BIOS v12.0 · Проверка оборудования...</div>
+    <div class="bios-line" id="biosLine1">CPU: WebCPU x64 · 8 ядер · 3.20 ГГц — OK</div>
+    <div class="bios-line" id="biosLine2">RAM: 16384 МБ — OK</div>
+    <div class="bios-line" id="biosLine3">SSD 256 ГБ — OK · GPU FluentGPU — OK</div>
+    <div class="bios-hint">Нажмите <b>F2</b> для входа в BIOS · <b>F12</b> — меню загрузки · <b>ESC</b> — пропуск</div>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="boot-logo"><div></div><div></div><div></div><div></div></div>
+  <div class="boot-title">Windows 12</div>
+  <div class="boot-sub">OS · Web Edition</div>
+  <div class="spinner"></div>
+  <div class="boot-bar"><i id="bootBarFill"></i></div>
+  <div class="boot-text" id="bootText">Загрузка системы...</div>
+  <div id="bootVer">Microsoft Corporation<br>Windows 12 Pro · Сборка 26000.1</div>
+  <div id="bootVer2">© Microsoft. Все права защищены.</div>
+</div>
+
+<!-- ===== LOCK ===== -->
+<div id="lock" style="background-image:url('https://picsum.photos/seed/win12lock/1920/1080')">
+  <div id="lockClock">
+    <div class="lock-time" id="lockTime">12:00</div>
+    <div class="lock-date" id="lockDate">—</div>
+    <div class="lock-hint">Нажмите в любом месте, чтобы войти</div>
+    <div class="lock-access">
+      <button class="lock-acc-btn" id="lockWifiBtn" title="Wi-Fi">📶</button>
+      <button class="lock-acc-btn" id="lockEaseBtn" title="Специальные возможности">♿</button>
+      <button class="lock-acc-btn" id="lockPowerBtn" title="Питание">⏻</button>
+    </div>
+  </div>
+  <div class="lock-login" id="lockLogin">
+    <div class="lock-avatar">👤</div>
+    <div class="lock-name">Пользователь</div>
+    <input class="lock-input" id="lockPass" type="password" placeholder="Пароль (любой, например 1234)">
+    <div class="lock-err" id="lockErr"></div>
+    <button class="lock-btn" id="lockBtn">Войти →</button>
+    <div style="font-size:12px;opacity:.7">Подсказка: пароль может быть любым · Enter — войти</div>
+    <button class="lock-switch" id="lockSwitchUser">Сменить пользователя</button>
+  </div>
+</div>
+
+<!-- ===== DESKTOP ===== -->
+<div id="desktop">
+  <div id="desktopIcons"></div>
+  <div id="windows"></div>
+
+  <!-- START -->
+  <div class="panel" id="startPanel">
+    <div class="panel-head"><h3>Пуск</h3><span style="font-size:12px;color:var(--text2)">Windows 12</span></div>
+    <div class="searchbox"><span>🔍</span><input id="startSearch" placeholder="Поиск приложений, файлов и параметров..."></div>
+    <div class="pinned" id="pinnedGrid"></div>
+    <div class="rec"><h4>Рекомендуемые</h4><div id="recList"></div></div>
+    <div class="panel-foot">
+      <div class="userchip" id="startUser"><div class="av">👤</div><span style="font-size:13.5px;font-weight:600">Пользователь</span></div>
+      <button class="power-btn" id="powerBtn" title="Питание">⏻</button>
+    </div>
+    <div class="power-menu" id="powerMenu">
+      <button data-power="sleep">🌙 &nbsp;Спящий режим</button>
+      <button data-power="restart">🔄 &nbsp;Перезагрузка</button>
+      <button data-power="shutdown">⏻ &nbsp;Завершение работы</button>
+      <button data-power="lock">🔒 &nbsp;Заблокировать</button>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="panel" id="searchPanel">
+    <div class="panel-head"><h3>Поиск</h3><span style="font-size:12px;color:var(--text2)">Приложения · Файлы · Параметры</span></div>
+    <div class="searchbox"><span>🔍</span><input id="searchInput" placeholder="Поиск..."></div>
+    <div style="padding:0 22px 18px" id="searchResults"></div>
+  </div>
+
+  <!-- WIDGETS -->
+  <div class="panel left" id="widgetsPanel">
+    <div class="panel-head" style="padding:0 0 12px"><h3>Виджеты</h3><span style="font-size:12px;color:var(--text2)" id="widgetDate"></span></div>
+    <div class="wcard">
+      <div class="wweather"><div class="big">⛅</div><div><div class="t">+18°</div><div style="font-size:13px;color:var(--text2)">Ижевск · Переменная облачность</div></div></div>
+      <p style="margin-top:10px">Влажность 62% · Ветер 4 м/с · Ощущается как +16°</p>
+    </div>
+    <div class="wcard"><h4>📰 Новости</h4>
+      <div class="wnews"><div class="thumb" style="background:linear-gradient(135deg,#0067c0,#00adef)">💻</div><div><div style="font-size:13.5px;font-weight:600">Windows 12 представлен официально</div><div style="font-size:12px;color:var(--text2)">Новая ОС с ИИ, стеклянным интерфейсом и плавающим рабочим столом</div></div></div>
+    </div>
+    <div class="wcard"><h4>📅 Сегодня</h4><p id="widgetToday">—</p></div>
+    <div class="wcard"><h4>✅ Задачи</h4><p>• Попробовать все приложения<br>• Сменить обои в Параметрах<br>• Поиграть в Тетрис и Сапёра</p></div>
+    <div class="wcard"><h4>🎵 Сейчас играет</h4><p>Neon Nights — Synthwave Collective</p></div>
+  </div>
+
+  <!-- QUICK SETTINGS -->
+  <div class="panel right" id="quickPanel">
+    <div class="panel-head" style="padding:0 0 12px"><h3>Быстрые параметры</h3></div>
+    <div class="qgrid">
+      <button class="qbtn on" data-q="wifi"><span class="ic">📶</span>Wi-Fi<span class="sub">HomeNet</span></button>
+      <button class="qbtn on" data-q="bt"><span class="ic">🔵</span>Bluetooth<span class="sub">Вкл</span></button>
+      <button class="qbtn" data-q="air"><span class="ic">✈️</span>Режим полёта<span class="sub">Выкл</span></button>
+      <button class="qbtn on" data-q="night"><span class="ic">🌙</span>Ночной свет<span class="sub">Вкл</span></button>
+      <button class="qbtn" data-q="focus"><span class="ic">🎯</span>Фокус<span class="sub">Выкл</span></button>
+      <button class="qbtn" data-q="save"><span class="ic">🔋</span>Экономия<span class="sub">Выкл</span></button>
+    </div>
+    <div class="qslider"><span>☀️</span><input type="range" id="brightRange" min="30" max="100" value="100"><span id="brightVal">100%</span></div>
+    <div class="qslider"><span>🔊</span><input type="range" id="volRange" min="0" max="100" value="65"><span id="volVal">65%</span></div>
+    <div class="qrow"><button id="qScreenshot">📸 Снимок экрана</button><button id="qSettings">⚙️ Все параметры</button></div>
+  </div>
+
+  <!-- CALENDAR / NOTIFICATIONS -->
+  <div class="panel right" id="calPanel">
+    <div class="cal-head"><h4 id="calTitle">—</h4><span style="font-size:12px;color:var(--text2)" id="calClock"></span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="notif">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">Уведомления <button id="clearNotif" style="float:right;font-size:12px;color:var(--accent)">Очистить всё</button></div>
+      <div id="notifList">
+        <div class="notif-item"><span class="ic">🔔</span><div><b>Добро пожаловать в Windows 12!</b><div style="color:var(--text2);font-size:12px">Нажмите на Пуск, чтобы начать работу</div></div></div>
+        <div class="notif-item"><span class="ic">🛡️</span><div><b>Защита включена</b><div style="color:var(--text2);font-size:12px">Антивирусная защита работает в фоновом режиме</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKBAR -->
+  <div id="taskbar">
+    <button id="startBtn" title="Пуск (Win)"><span class="win-logo"><div></div><div></div><div></div><div></div></span></button>
+    <button class="tbtn" id="searchBtn" title="Поиск (Win+S)">🔍</button>
+    <button class="tbtn" id="taskViewBtn" title="Представление задач">🗂️</button>
+    <button class="tbtn" id="widgetsBtn" title="Виджеты">🌤️</button>
+    <button class="tbtn" id="copilotBtn" title="Copilot">✨</button>
+    <div class="tsep"></div>
+    <div id="taskApps" style="display:flex;gap:4px"></div>
+    <div class="tsep"></div>
+    <div class="tray">
+      <button class="tray-btn" id="trayOverflow" title="Скрытые значки">⌃</button>
+      <button class="tray-btn" id="quickBtn"><span class="ticons"><span>📶</span><span>🔊</span><span>🔋</span></span><span class="clockbox"><span class="ct" id="trayTime">12:00</span><br><span class="cd" id="trayDate">01.01.2026</span></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEXT MENU -->
+<div id="ctxMenu"></div>
+<div id="toasts"></div>
+
+<!-- RUN DIALOG -->
+<div id="runDialog" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-head"><span>▶ Выполнить</span><button class="modal-x" id="runClose">✕</button></div>
+    <div class="modal-body">
+      <p style="font-size:13.5px;margin-bottom:10px">Введите имя программы, папки или документа, и Windows выполнит команду.</p>
+      <label style="font-size:12.5px;color:var(--text2)">Открыть:</label>
+      <input id="runInput" placeholder="Например: notepad, explorer, calc, snake..." autocomplete="off">
+      <div id="runHint" style="font-size:12px;color:var(--text2);margin-top:8px">Подсказка: можно ввести имя приложения или команду терминала</div>
+    </div>
+    <div class="modal-foot"><button class="btn-primary" id="runOk">OK</button><button class="btn-ghost" id="runCancel">Отмена</button></div>
+  </div>
+</div>
+
+<!-- SHUTDOWN -->
+<div id="shutdown">
+  <div class="boot-logo" style="width:80px;height:80px"><div></div><div></div><div></div><div></div></div>
+  <div class="big" id="shutdownText">Завершение работы...</div>
+  <button id="powerOnBtn" style="display:none">⏻ Включить компьютер</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/apps-core.js"></script>
+<script src="js/apps-extra.js"></script>
+<script src="js/apps-system.js"></script>
+<script src="js/games.js"></script>
+<script src="js/apps-more.js"></script>
+<script src="js/games-more.js"></script>
+<script src="js/system-tools.js"></script>
+<script src="js/features.js"></script>
+<script src="js/games-final.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

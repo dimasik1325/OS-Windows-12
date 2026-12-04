@@ -1,0 +1,365 @@
+/* ============================================================
+   WINDOWS 12 — FINAL.CSS
+   Финальные стили: буфер обмена, запись экрана, голос,
+   фокус, виджеты, текстовый редактор, просмотр, диктофон,
+   косынка, шахматы, футбол, колесо, викторина.
+   ============================================================ */
+
+/* ---------- Буфер обмена ---------- */
+.clip-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: var(--win-bg2);
+  cursor: pointer;
+}
+.clip-item:hover {
+  background: var(--hover);
+}
+.clip-item .ic {
+  font-size: 22px;
+}
+.clip-item .txt {
+  flex: 1;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clip-item .tm {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ---------- Запись экрана ---------- */
+.rec-dot {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  transition: background 0.3s;
+}
+.rec-dot.recording {
+  background: var(--danger);
+  color: #ffffff;
+  animation: pulse 1.5s infinite;
+}
+.rec-time {
+  font-size: 44px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Голосовой ассистент ---------- */
+.voice-btn {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.voice-btn:hover {
+  transform: scale(1.06);
+}
+.voice-btn:active {
+  transform: scale(0.95);
+}
+.voice-text {
+  font-size: 15px;
+  text-align: center;
+  min-height: 24px;
+  max-width: 420px;
+  line-height: 1.6;
+}
+.voice-cmds {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 420px;
+}
+
+/* ---------- Фокус ---------- */
+.focus-time {
+  font-size: 56px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.focus-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Виджеты (менеджер) ---------- */
+.widget-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.widget-row:hover {
+  background: var(--hover);
+}
+.widget-row .ic {
+  font-size: 26px;
+}
+.widget-row .nm {
+  flex: 1;
+  font-size: 13.5px;
+}
+.widget-row .st {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* ---------- Текстовый редактор ---------- */
+.te-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.te-toolbar .navbtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.te-toolbar .navbtn:hover {
+  background: var(--hover);
+}
+.te-area {
+  flex: 1;
+  border: none;
+  resize: none;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  background: transparent;
+  color: var(--text);
+}
+
+/* ---------- Просмотр изображений ---------- */
+.iv-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  padding: 20px;
+  gap: 14px;
+}
+.iv-stage img {
+  max-width: 100%;
+  max-height: 70%;
+  border-radius: 8px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s;
+}
+.iv-stage .cap {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* ---------- Диктофон ---------- */
+.mic-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.mic-btn.recording {
+  background: var(--danger);
+  color: #ffffff;
+  animation: pulse 1.5s infinite;
+}
+.mic-time {
+  font-size: 44px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+.rec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.rec-item:hover {
+  background: var(--hover);
+}
+.rec-item .ic {
+  font-size: 22px;
+}
+.rec-item .nm {
+  flex: 1;
+  font-size: 13.5px;
+}
+
+/* ---------- Косынка ---------- */
+#solGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 64px);
+  gap: 10px;
+}
+#solGrid .mem-card {
+  font-size: 18px;
+}
+
+/* ---------- Шахматы ---------- */
+#chBoard {
+  display: grid;
+  grid-template-columns: repeat(8, 52px);
+  gap: 0;
+  border: 4px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+#chBoard button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---------- Футбол ---------- */
+#fbCanvas {
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 100%;
+}
+.fb-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ---------- Колесо фортуны ---------- */
+#whCanvas {
+  border-radius: 50%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  max-width: 100%;
+}
+.wh-msg {
+  font-size: 14px;
+  min-height: 22px;
+  text-align: center;
+}
+
+/* ---------- Викторина ---------- */
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  cursor: pointer;
+}
+.quiz-opt:hover {
+  background: var(--active);
+}
+.quiz-opt.correct {
+  background: var(--success);
+  color: #ffffff;
+  border-color: var(--success);
+}
+.quiz-opt.wrong {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+.quiz-q {
+  font-size: 19px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.quiz-progress {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+
+/* ---------- Общие дополнения ---------- */
+.center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.chip-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.chip {
+  padding: 7px 14px;
+  border-radius: 16px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.chip:hover {
+  background: var(--active);
+}
+.divider {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+.hint-text {
+  font-size: 12.5px;
+  color: var(--text2);
+  text-align: center;
+  line-height: 1.7;
+}
