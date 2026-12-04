@@ -10,7 +10,7 @@
 
 `HTML` `CSS` `JavaScript` `C` `WebAudio` `Zig`
 
-[⬇ Скачать .exe](https://github.com/dimasik1325/OS-Windows-12/releases/latest) · [🌐 Запустить в браузере](#-запуск-в-браузере) · [🛠 Сборка из исходников](#-сборка-exe)
+[⬇ Скачать .exe](https://github.com/dimasik1325/OS-Windows-12/raw/arena/44de7c92-os-windows-12/release/Windows12Concept.exe) · [🌐 Запустить в браузере](#-запуск-в-браузере) · [🛠 Сборка из исходников](#-сборка-exe)
 
 </div>
 
@@ -65,6 +65,8 @@ pip install ziglang   # или установите zig из ziglang.org
 ```
 
 Готовый файл: `build/Windows12Concept.exe` — можно переносить на любой ПК с Windows, установка не нужна.
+
+> **Готовый .exe уже лежит в репозитории:** [`release/Windows12Concept.exe`](release/Windows12Concept.exe) — [прямая ссылка для скачивания](https://github.com/dimasik1325/OS-Windows-12/raw/arena/44de7c92-os-windows-12/release/Windows12Concept.exe) (620 КБ, всё встроено внутрь).
 
 ## 🧪 Тесты
 
